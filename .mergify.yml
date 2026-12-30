@@ -3,12 +3,11 @@ merge_protections_settings:
 merge_protections:
   - name: code needs a review
     if:
-      - base = main
       - files ~= ^(?!docs/)
     success_conditions:
       - "#approved-reviews-by >= 1"
 pull_request_rules:
-  - name: backport docs fixes to dev
+  - name: backport docs fixes to dev2
     conditions:
       - merged
       - base = main
@@ -17,4 +16,4 @@ pull_request_rules:
     actions:
       backport:
         branches:
-          - dev
+          - dev2
